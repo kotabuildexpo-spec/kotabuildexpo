@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #F4F7FC;
+    color: #071B3A;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Executive Architectural Surface Canvas */
+.bg-arch-light {
+  background-color: #F4F7FC;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(38, 139, 255, 0.08) 0px, transparent 50%),
+    radial-gradient(at 88% 85%, rgba(18, 86, 160, 0.07) 0px, transparent 50%),
+    linear-gradient(rgba(18, 86, 160, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 86, 160, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+.bg-arch-slate {
+  background-color: #EBF2FB;
+  background-image:
+    radial-gradient(at 80% 15%, rgba(38, 139, 255, 0.1) 0px, transparent 55%),
+    radial-gradient(at 12% 88%, rgba(7, 27, 58, 0.05) 0px, transparent 50%),
+    linear-gradient(rgba(7, 27, 58, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 27, 58, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+
+.bg-arch-navy {
+  background-color: #061630;
+  background-image:
+    radial-gradient(at 18% 15%, rgba(38, 139, 255, 0.18) 0px, transparent 50%),
+    radial-gradient(at 85% 85%, rgba(18, 86, 160, 0.25) 0px, transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes preloaderSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-sweep {
+  animation: preloaderSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-sweep {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

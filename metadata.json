@@ -1,0 +1,6 @@
+{
+  "name": "KOTA BUILD EXPO 2027",
+  "description": "Kota, Rajasthan's premier exhibition for Real Estate, Construction, Building Materials & Interior Design. 16–17 January 2027 at City Park, Art Hill, Kota.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
