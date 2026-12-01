@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, MapPin } from 'lucide-react';
+import { ArrowRight, Calendar, Link, MapPin } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { EVENT_INFO, EXPO_IMAGES, MARQUEE_SECTORS } from '../data/expoData';
 
@@ -174,7 +174,7 @@ export default function HeroSection() {
               {/* Primary & Secondary CTA Buttons */}
               <div className="flex flex-wrap items-center gap-4">
                 <a
-                  href="#stall-booking"
+                  href="/booking"
                   className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-[#268BFF] to-[#1256A0] hover:from-[#3A99FF] hover:to-[#1765BA] shadow-[0_14px_32px_rgba(38,139,255,0.38)] transition-all duration-200 whitespace-nowrap shrink-0"
                 >
                   <span>Book Your Stall</span>

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import AboutAndCategories from './components/AboutAndCategories';
-import BookingVenueContactFooter from './components/BookingVenueContactFooter';
+import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import ExpoAssistant from './components/ExpoAssistant';
-import HeroSection from './components/HeroSection';
 import Navbar from './components/Navbar';
-import WhyVisitAndGallery from './components/WhyVisitAndGallery';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import BookingVenuePage from './pages/BookingVenuePage';
 
 const SECTION_IDS = [
   'hero',
@@ -13,15 +13,16 @@ const SECTION_IDS = [
   'why-visit',
   'posters',
   'gallery',
-  'stall-booking',
-  'event-details',
   'contact',
 ];
 
-export default function App() {
+function AppContent() {
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [selectedCategory, setSelectedCategory] = useState('');
+
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -30,7 +31,25 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Handle hash links like /#about or /#contact across pages
   useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace('#', '');
+      setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    }
+  }, [location]);
+
+  useEffect(() => {
+    if (location.pathname !== '/') {
+      setActiveSection('');
+      return;
+    }
+
     const handleScroll = () => {
       const scrollPos = window.scrollY + 140;
       let current = 'hero';
@@ -46,20 +65,11 @@ export default function App() {
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [location.pathname]);
 
   function handleSelectCategoryForBooking(categoryName: string) {
     setSelectedCategory(categoryName);
-    const target = document.getElementById('stall-booking');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        const nameInput = document.getElementById('stall-name');
-        if (nameInput instanceof HTMLInputElement) {
-          nameInput.focus({ preventScroll: true });
-        }
-      }, 650);
-    }
+    navigate('/booking');
   }
 
   return (
@@ -101,13 +111,28 @@ export default function App() {
       <Navbar activeSection={activeSection} />
 
       <main>
-        <HeroSection />
-        <AboutAndCategories onSelectCategoryForBooking={handleSelectCategoryForBooking} />
-        <WhyVisitAndGallery />
-        <BookingVenueContactFooter selectedCategory={selectedCategory} />
+        <Routes>
+          <Route
+            path="/"
+            element={<Home onSelectCategoryForBooking={handleSelectCategoryForBooking} />}
+          />
+          <Route
+            path="/booking"
+            element={<BookingVenuePage selectedCategory={selectedCategory} />}
+          />
+        </Routes>
       </main>
 
+      <Footer />
       <ExpoAssistant />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
